@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Last Player | an arcade that remembers you | made by ANAS</title>
+<meta name="description" content="A pixel art mystery horror game about a town where it is always Saturday, 11:59, and the man who would like you to stay. Free, in your browser. Made by ANAS.">
+<meta name="author" content="ANAS">
+<meta name="theme-color" content="#120a1e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Last Player">
+<meta property="og:description" content="It is Saturday, 11:59. It has been for a while. A free browser game made by ANAS.">
+<meta property="og:image" content="assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/icon.png">
+<link rel="preload" href="assets/fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+<a class="skip" href="#signal">Skip the walk</a>
+
+<div id="card" aria-hidden="true"><div class="tube"><canvas width="160" height="100"></canvas><p id="cardline">PLEASE STAND BY</p></div></div>
+
+<header id="top">
+  <a class="word" href="#walk">The Last Player</a>
+  <nav aria-label="Site">
+    <button id="snd" type="button" aria-pressed="false">SOUND OFF</button>
+    <a class="play" data-enter href="game.html">PLAY</a>
+  </nav>
+</header>
+
+<main>
+<section id="walk" aria-label="Main Street">
+  <div class="stage">
+    <canvas id="street" role="img" aria-label="Main Street at dusk, drawn in pixel art. You are standing on the pavement outside number 7. The moon has a face, and it is watching you."></canvas>
+    <ol class="signs">
+      <li data-stop="home"><h2>Number 7</h2><p>You live here. There is a shelf for everything you win, and something hard under the pillow.</p></li>
+      <li data-stop="laundry"><h2>Spin Cycle</h2><p>Nine machines. Number seven is unplugged, and warm. Change your jacket while you wait.</p></li>
+      <li data-stop="diner"><h2>The Diner</h2><p>Carry three coffees across town for Dot. Walk. If you run, you wear them.</p></li>
+      <li data-stop="shop"><h2>Lost &amp; Found</h2><p>Otto Pockets sells a heavy thought, a radio that finds hidden things, and a box he will not discuss.</p></li>
+      <li data-stop="arcade"><h2>Saturday&rsquo;s</h2><p>Three machines, three lamps over the exit. Also air hockey, against nobody. Nobody is quite good.</p></li>
+      <li data-stop="cinema"><h2>The Saturday Show</h2><p>One programme, all day, every day. Three reels are missing from it. Somebody hid them.</p></li>
+      <li data-stop="pool"><h2>Public Pool</h2><p>What you need is in locker nine. You will have to hide. He does the counting.</p></li>
+      <li data-stop="tower"><h2>The Clock</h2><p>11:59. The big hand is shaking, as if something is holding it still.</p></li>
+      <li data-stop="sunday"><h2>Sunday</h2><p>A door in the middle of the road. It is the front on both sides. You can smell toast.</p></li>
+    </ol>
+    <p id="demo" aria-hidden="true">DEMO</p>
+  </div>
+  <div class="landing">
+    <p class="where" id="where">UNKNOWN LOCATION // SATURDAY, 11:59</p>
+    <h1>The Last Player</h1>
+    <p class="lede">An arcade that remembers you. A town that forgot about Sunday. One very polite man who would like you to stay.</p>
+    <p class="cta"><a class="coin" data-enter data-cta href="game.html">ENTER THE ARCADE</a><span class="or">or scroll, and walk there</span></p>
+    <a class="anas" href="#made"><small>MADE BY</small><i aria-hidden="true">A</i><b>ANAS</b></a>
+    <p class="fine">Best experienced with headphones. Sound may distort. Free, in your browser.</p>
+  </div>
+</section>
+
+<section id="signal">
+  <div class="room">
+    <div class="say">
+      <h2>The signal</h2>
+      <p>Everything on this set was recorded in the game. Turn the dial.</p>
+      <div class="dial" role="group" aria-label="Channels">
+        <button type="button" data-ch="street" aria-pressed="true"><b>1</b>MAIN STREET</button>
+        <button type="button" data-ch="runner" aria-pressed="false"><b>2</b>GLITCH RUNNER</button>
+        <button type="button" data-ch="pixels" aria-pressed="false"><b>3</b>DEAD PIXELS</button>
+        <button type="button" data-ch="look" aria-pressed="false"><b>4</b>DON&rsquo;T LOOK BACK</button>
+        <button type="button" data-ch="red" aria-pressed="false"><b>5</b>RED LIGHT, GREEN LIGHT</button>
+        <button type="button" data-ch="off" aria-pressed="false"><b>0</b>OFF AIR</button>
+      </div>
+      <p id="chline" aria-live="polite">Nine buildings, nine people, one cat. Run, jump, look behind things.</p>
+    </div>
+    <div class="set"><canvas id="tvbody" width="320" height="214" aria-hidden="true"></canvas><div class="glass"><video id="tv" muted loop playsinline preload="none" aria-label="Gameplay recording"></video><canvas id="snow" width="208" height="117" aria-hidden="true"></canvas></div></div>
+  </div>
+</section>
+
+<section id="people">
+  <div class="wrap">
+    <h2>We saved your place</h2>
+    <p class="intro">Six of them had plans for Sunday. They have forgotten what the plans were. Pick somebody and talk to them.</p>
+    <div class="board" id="board" role="group" aria-label="People who live in the town"></div>
+    <div class="talk" id="talk"><canvas width="64" height="64" aria-hidden="true"></canvas><div><h3 id="tname">Otto Pockets</h3><p id="tline" aria-live="polite">Take your time. Nothing in this box goes away until you say so.</p></div><button type="button" id="tnext">NEXT</button></div>
+  </div>
+</section>
+
+<section id="presence">
+  <canvas id="show" role="img" aria-label="A dark stage with red curtains. A very tall man in a striped suit and a moon mask is standing on it."></canvas>
+  <div class="note">
+    <h2>This place is not empty</h2>
+    <p>Mister Saturday had a children&rsquo;s programme until 1989. He knows every playground game there is, and he plays all of them properly.</p>
+    <p>He does not like being looked at while he moves.</p>
+    <button type="button" id="away">LOOK AWAY</button>
+  </div>
+  <p id="satline" aria-live="polite"></p>
+</section>
+
+<section id="hands">
+  <div class="wrap">
+    <h2>Hands on the stick</h2>
+    <p class="intro">Try the keys. The game also takes a gamepad, and has buttons on a phone.</p>
+    <div class="practice" id="practice" tabindex="0" role="application" aria-label="Practice room. Use W A S D to walk, Shift to run, Space to jump."><canvas id="floor"></canvas></div>
+    <ul class="keys">
+      <li><span><kbd data-k="KeyW">W</kbd><kbd data-k="KeyA">A</kbd><kbd data-k="KeyS">S</kbd><kbd data-k="KeyD">D</kbd></span>Walk, or use the arrows</li>
+      <li><span><kbd data-k="ShiftLeft">SHIFT</kbd></span>Run. Things hear it</li>
+      <li><span><kbd data-k="Space">SPACE</kbd></span>Jump. Hold for higher</li>
+      <li><span><kbd data-k="KeyE">E</kbd></span>Talk, open, pick up</li>
+      <li><span><kbd data-k="KeyQ">Q</kbd></span>Your bag, and your to-do list</li>
+      <li><span><kbd data-k="KeyM">M</kbd></span>Mute everything</li>
+    </ul>
+  </div>
+</section>
+
+<section id="made">
+  <canvas id="dawn" aria-hidden="true"></canvas>
+  <div class="last">
+    <h2 id="noexit">No exit found</h2>
+    <p>Please keep playing.</p>
+    <p class="cta"><a class="coin" data-enter data-cta href="game.html">ENTER THE ARCADE</a></p>
+    <p class="anas big"><small>MADE BY</small><i aria-hidden="true">A</i><b>ANAS</b></p>
+  </div>
+  <footer>
+    <p>Every picture and every sound is made by code while you play. Contains flashing lights and one man who stands too close. You can reduce flashing in Settings.</p>
+    <p>Lettering: Caprasimo and DM Mono, SIL Open Font License.</p>
+  </footer>
+</section>
+</main>
+
+<div id="off" aria-hidden="true"><i></i><p>PLAYER CONNECTED</p></div>
+<button id="corner" type="button" tabindex="-1" aria-hidden="true"></button>
+<noscript><p class="nojs">The street needs JavaScript to draw itself, and so does the game.</p></noscript>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/sound.js"></script>
+<script src="assets/js/music.js"></script>
+<script src="assets/js/lettering.js"></script>
+<script src="assets/js/font.js"></script>
+<script src="assets/js/kit.js"></script>
+<script src="assets/js/people.js"></script>
+<script src="assets/js/villain.js"></script>
+<script src="assets/js/flora.js"></script>
+<script src="assets/js/buildings.js"></script>
+<script src="assets/js/folk.js"></script>
+<script src="assets/js/panorama.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
