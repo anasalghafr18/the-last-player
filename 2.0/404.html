@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nothing here | The Last Player | made by ANAS</title>
+<style>
+html, body { margin: 0; min-height: 100%; background: #120a1e; color: #fff3dc; }
+body { min-height: 100vh; display: grid; place-items: center; font: 18px/1.6 'Courier New', monospace; text-align: center; padding: 24px; box-sizing: border-box; }
+.moon { width: 190px; height: 204px; margin: 0 auto 34px; position: relative; border-radius: 50%; background: #f4e4c6; box-shadow: inset -12px -10px 0 #cdb795, 0 0 0 5px #2a1238, 0 0 70px 12px rgba(255, 233, 192, .22); }
+.moon i { position: absolute; top: 62px; width: 30px; height: 56px; border-radius: 50%; background: #2a1238; animation: blink 6s infinite; } .moon i:first-child { left: 46px; } .moon i:nth-child(2) { right: 50px; } .moon i::after { content: ''; position: absolute; left: 9px; top: 13px; width: 12px; height: 30px; border-radius: 50%; background: #f4e4c6; }
+.moon b { position: absolute; left: 38px; right: 42px; top: 126px; height: 32px; border-bottom: 6px solid #b3223a; border-radius: 0 0 50% 50%; } @keyframes blink { 0%, 95%, 100% { transform: none; } 97% { transform: scaleY(.06); } }
+h1 { font: 700 clamp(34px, 7vw, 62px)/1.05 'Cooper Black', Georgia, serif; margin: 0 0 14px; } p { margin: 0 auto; max-width: 30em; }
+a { display: inline-block; margin-top: 30px; background: #ffb95a; color: #2a1238; padding: 14px 20px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 0 #a8562a; } a:focus-visible { outline: 3px solid #6fe0cc; outline-offset: 4px; } small { display: block; margin-top: 44px; color: #ff9ec4; }
+@media (prefers-reduced-motion: reduce) { .moon i { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+<div class="moon" aria-hidden="true"><i></i><i></i><b></b></div>
+<h1>The road goes back to where it started</h1>
+<p>There is no page here. There was never a page here. You have not been gone long.</p>
+<a id="home" href="./">BACK TO MAIN STREET</a>
+<small>MADE BY ANAS</small>
+</main>
+<script>
+/* GitHub Pages can show this page at any depth, so find out where the site really starts */
+(function () { var a = document.getElementById('home'), seg = location.pathname.split('/')[1], base = seg ? '/' + seg + '/' : '/'; a.href = '/'; if (!seg) return; fetch(base + 'assets/css/site.css', { method: 'HEAD' }).then(function (r) { if (r.ok) a.href = base; }).catch(function () {}); })();
+</script>
+</body>
+</html>

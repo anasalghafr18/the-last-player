@@ -1,0 +1,19 @@
+/* the game page: one screen in a dark room */
+html, body { margin: 0; height: 100%; background: #07040d; overflow: hidden; overscroll-behavior: none; }
+body { display: flex; flex-direction: column; height: 100dvh; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#stage { flex: 1; min-height: 0; min-width: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at center, #1d1230 0%, #07040d 72%); }
+#screen { display: block; touch-action: none; image-rendering: pixelated; cursor: crosshair; }
+#pad { display: none; }
+.touch #pad { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 10px max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); touch-action: none; }
+@font-face { font-family: 'Saturday Pixel'; src: url('../fonts/saturday-pixel.woff2') format('woff2'); font-display: swap; }
+#pad button { font: 20px/1 'Saturday Pixel', monospace; color: #f3e9da; background: #1f1531; border: 2px solid #4a3c62; border-bottom-width: 5px; border-radius: 6px; min-width: 54px; height: 54px; padding: 0 6px; touch-action: none; -webkit-tap-highlight-color: transparent; }
+#pad button.on { background: #ffb95a; color: #1a1024; border-color: #a8662a; border-bottom-width: 2px; }
+#pad button:focus-visible { outline: 3px solid #ff9ec4; outline-offset: 2px; }
+.dpad { display: grid; grid-template-columns: repeat(3, 54px); grid-template-rows: repeat(2, 54px); gap: 4px; }
+.dpad [data-key=ArrowUp] { grid-column: 2; } .dpad [data-key=ArrowLeft] { grid-column: 1; grid-row: 2; } .dpad [data-key=ArrowDown] { grid-column: 2; grid-row: 2; } .dpad [data-key=ArrowRight] { grid-column: 3; grid-row: 2; }
+.acts { display: grid; grid-template-columns: repeat(3, 54px); gap: 5px; } .acts button[data-key=Space], .acts button[data-key=KeyQ], .acts button[data-key=ShiftLeft] { font-size: 14px; }
+@media (orientation: landscape) { .touch #pad { position: fixed; inset: auto 0 0 0; pointer-events: none; padding-bottom: 10px; } .touch #pad button { pointer-events: auto; opacity: .7; } }
+noscript { color: #f3e9da; font: 18px 'Saturday Pixel', monospace; padding: 2em; }
+
+.acts i { font-style: normal; } .acts .n2 { display: none; } body.ew .acts .n2 { display: inline; font-size: 12px; } body.ew .acts .n1 { display: none; }
+body.ew .acts [data-key=KeyR], body.ew .acts [data-key=Space] { display: none; } body.ew .acts [data-key=KeyE] { grid-column: 3; }
